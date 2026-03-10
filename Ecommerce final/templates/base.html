@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EliteMart - Premium E-Commerce{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">EliteMart</h1>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                {% for cat in categories %}
+                <li><a href="/category/{{ cat }}">{{ cat.title() }}</a></li>
+                {% endfor %}
+                <li><a href="/cart">Cart ({{ session.cart|length if session.cart else 0 }})</a></li>
+            </ul>
+        </div>
+    </nav>
+    {% block content %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

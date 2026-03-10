@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Order Successful - EliteMart{% endblock %}
+{% block content %}
+<div class="success-page">
+    <div class="success-container">
+        <div class="checkmark">✓</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for shopping with EliteMart, <strong>{{ order.name }}</strong>. Your order details have been confirmed.</p>
+        <p>Order ID: #{{ (order.total * 100)|int }}ORD</p>
+        
+        <div class="order-details">
+            <h3>Order Summary</h3>
+            <div class="detail-row">
+                <span>Phone:</span> <strong>{{ order.phone }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Email:</span> <strong>{{ order.email }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Address:</span> <strong>{{ order.address }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>State:</span> <strong>{{ order.state }}, {{ order.zipcode }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Country:</span> <strong>{{ order.country }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Total Amount:</span> <strong>${{ "%.2f"|format(order.total) }}</strong>
+            </div>
+            <div class="detail-row">
+                <span>Payment:</span> <strong>{{ order.payment_method|upper }}</strong>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="/" class="btn-home">Continue Shopping</a>
+            <button onclick="printOrder()" class="btn-print">Print Receipt</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function printOrder() {
+    window.print();
+}
+</script>
+{% endblock %}
+

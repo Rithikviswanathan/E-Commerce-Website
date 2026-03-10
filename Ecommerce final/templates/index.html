@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/ico" href="images/favicon.ico">
+    <title>EliteMart</title>
+</head>
+<body>
+
+</body>
+</html>
+
+
+</body>
+</html>
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+    <h2>Discover Premium Collections</h2>
+    <p>Perfumes, Gadgets, Watches & Dresses</p>
+</div>
+
+
+<div class="categories">
+    {% for cat in categories %}
+    <a href="/category/{{ cat }}" class="cat-card">
+        <img src="{{ url_for('static', filename='images/' + cat + '/' + cat + '1.jpg') }}" alt="{{ cat }}">
+        <h3>{{ cat.title() }}</h3>
+    </a>
+    {% endfor %}
+</div>
+
+
+{% if category %}
+<div class="products-grid">
+    {% for p in products[category] %}
+    <div class="product-card">
+        <img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}">
+        <h4>{{ p.name }}</h4>
+        <p>${{ "%.2f"|format(p.price) }}</p>
+        <button onclick="addToCart({{ p.id }}, '{{ p.name }}', {{ p.price }}, '{{ p.image }}')">Add to Cart</button>
+        <a href="/product/{{ p.id }}">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %} 
